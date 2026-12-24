@@ -1,7 +1,7 @@
 export const ANNOUNCER_LOG = 'log'
 export const ANNOUNCER_CONNECTION = 'connection'
 export const ANNOUNCER_GRADING = 'grading'
-export const ANNOUNCER_DEFINITIONS = 'definitions'
+export const ANNOUNCER_ASSIGNMENT_DEFINITIONS = 'assignment-definitions'
 export const ANNOUNCER_STUDENT_SUBMISSION = 'student-submission'
 export const ANNOUNCER_RECEPTION = 'reception'
 export const ANNOUNCER_SETTINGS = 'settings'

@@ -3,9 +3,9 @@ import type { NewsPayload } from '@shared/business/types/NewsPayload'
 import type { NewsSubscribePayload } from '@shared/business/types/NewsSubscribePayload'
 import type { StudentNamePayload } from '@shared/business/types/StudentNamePayload'
 import type {
-  ASSIGNMENTS_GET_ALL,
-  ASSIGNMENTS_UPDATED,
-  FEEDBACK_GET,
+  ASSIGNMENT_DEFINITIONS_GET_ALL,
+  ASSIGNMENT_DEFINITIONS_LOOK_UP,
+  ASSIGNMENT_DEFINITIONS_UPDATED,
   FILES_GET_SOURCES,
   FILES_UPDATE_CACHE,
   NEWS_REPORT,
@@ -16,16 +16,16 @@ import type {
   QUIZ_AUTO_GRADE_IS_ACTIVE,
   STUDENT_SUBMISSION_OPEN,
 } from '../../foundation/constants/messages'
-import type { AssignmentIdPayload } from './AssignmentIdPayload'
 import type { AutoGradeIdPayload } from './AutoGradeIdPayload'
 import type { FileCacheUpdatePayload } from './FileCacheUpdatePayload'
+import type { MoodleAssignmentIdPayload } from './MoodleAssignmentIdPayload'
 
 export type ChromeMessagePayloads = {
   [FILES_GET_SOURCES]: BasePayload
   [FILES_UPDATE_CACHE]: FileCacheUpdatePayload
-  [ASSIGNMENTS_GET_ALL]: BasePayload
-  [ASSIGNMENTS_UPDATED]: BasePayload
-  [FEEDBACK_GET]: AssignmentIdPayload
+  [ASSIGNMENT_DEFINITIONS_GET_ALL]: BasePayload
+  [ASSIGNMENT_DEFINITIONS_UPDATED]: BasePayload
+  [ASSIGNMENT_DEFINITIONS_LOOK_UP]: MoodleAssignmentIdPayload
   [STUDENT_SUBMISSION_OPEN]: StudentNamePayload
   [PANEL_RELOAD]: BasePayload
   [QUIZ_AUTO_GRADE_BEGIN]: AutoGradeIdPayload

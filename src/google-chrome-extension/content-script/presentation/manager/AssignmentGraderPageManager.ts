@@ -1,6 +1,6 @@
 import MoodlePageManager from './MoodlePageManager'
 
-const ASSIGNMENT_ID_PARAM = 'id'
+const MOODLE_ASSIGNMENT_ID_PARAM = 'id'
 const GRADE_PANEL_SELECTOR = 'div[data-region="grade-panel"]'
 const GRADE_INPUT_SELECTOR = 'input#id_grade'
 const COMMENT_LINK_SELECTOR = 'a.comment-link'
@@ -8,8 +8,8 @@ const COMMENT_TEXTAREA_SELECTOR = 'div.comment-area div.db textarea'
 const STUDENT_NAME_SELECTOR = 'div[data-region="user-info"] h4 a'
 
 export default class AssignmentGraderPageManager extends MoodlePageManager {
-  getAssignmentId(): string {
-    return this.getUrlParam(ASSIGNMENT_ID_PARAM)
+  getMoodleAssignmentId(): string {
+    return this.getUrlParam(MOODLE_ASSIGNMENT_ID_PARAM)
   }
 
   getStudentName(): string {

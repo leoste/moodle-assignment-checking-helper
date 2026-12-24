@@ -1,6 +1,6 @@
 import type { Status } from '@shared/business/types/Status'
-import type { DefinitionLookup } from '../types/DefinitionLookup'
-import type { BrokenFile } from '../types/BrokenFile'
+import type { AssignmentDefinitionLookup } from '../types/AssignmentDefinitionLookup'
+import type { BrokenAssignmentDefinitionFile } from '../types/BrokenAssignmentDefinitionFile'
 import type { SampleMismatch } from '../types/SampleMismatch'
 import { MISMATCH_MISSING, MISMATCH_NOT_ALLOWED, MISMATCH_WRONG_TYPE } from '../../foundation/constants/sample-check'
 import {
@@ -24,21 +24,21 @@ export function getDefinitionSearchingStatus(): Status {
 }
 
 // Undefined when the service worker couldn't look the definition up.
-export function getDefinitionStatus(lookup: DefinitionLookup | undefined, assignmentId: string): Status {
+export function getDefinitionStatus(lookup: AssignmentDefinitionLookup | undefined, moodleAssignmentId: string): Status {
   const texts = translations.definitions
   if (!lookup) return { topic: STATUS_TOPIC_DEFINITION, level: STATUS_LEVEL_PROBLEM, text: texts.lookupFailed }
-  if (!lookup.folderChosen) return getMissingDefinitionStatus(texts.folderNotChosen, assignmentId)
-  if (!lookup.loaded) return getMissingDefinitionStatus(texts.notLoaded, assignmentId)
-  if (!lookup.definition) return getMissingDefinitionStatus(texts.notFound, assignmentId)
+  if (!lookup.folderChosen) return getMissingDefinitionStatus(texts.folderNotChosen, moodleAssignmentId)
+  if (!lookup.loaded) return getMissingDefinitionStatus(texts.notLoaded, moodleAssignmentId)
+  if (!lookup.definition) return getMissingDefinitionStatus(texts.notFound, moodleAssignmentId)
   return { topic: STATUS_TOPIC_DEFINITION, level: STATUS_LEVEL_INFO, text: texts.found(lookup.definition.name) }
 }
 
 // The ID is what the lecturer adds to a definition's `moodleIds`.
-function getMissingDefinitionStatus(text: string, assignmentId: string): Status {
+function getMissingDefinitionStatus(text: string, moodleAssignmentId: string): Status {
   return {
     topic: STATUS_TOPIC_DEFINITION,
     level: STATUS_LEVEL_PROBLEM,
-    text: [text, translations.definitions.moodleId(assignmentId)].join(SENTENCE_SEPARATOR),
+    text: [text, translations.definitions.moodleId(moodleAssignmentId)].join(SENTENCE_SEPARATOR),
   }
 }
 
@@ -62,7 +62,7 @@ export function getNoFolderPermissionStatus(): Status {
 }
 
 // Null when there are no broken files.
-export function getBrokenDefinitionsStatus(brokenFiles: BrokenFile[]): Status | null {
+export function getBrokenDefinitionsStatus(brokenFiles: BrokenAssignmentDefinitionFile[]): Status | null {
   if (brokenFiles.length === 0) return null
   const fileTexts = brokenFiles.map(file => translations.definitions.brokenFile(file.name, getMismatchText(file.mismatch)))
   return {

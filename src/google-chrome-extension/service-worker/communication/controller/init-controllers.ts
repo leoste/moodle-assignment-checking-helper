@@ -1,12 +1,12 @@
 import type BaseController from '@shared/communication/controller/BaseController'
-import { assignmentController } from './AssignmentController'
+import { assignmentDefinitionController } from './AssignmentDefinitionController'
 import { fileCacheController } from './FileCacheController'
 import { studentSubmissionController } from './StudentSubmissionController'
 import { quizController } from './QuizController'
 
 export const controllers: readonly BaseController[] = [
   fileCacheController,
-  assignmentController,
+  assignmentDefinitionController,
   studentSubmissionController,
   quizController,
 ]

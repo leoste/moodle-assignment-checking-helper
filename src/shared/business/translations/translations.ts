@@ -42,7 +42,7 @@ export const translations = {
     searching: 'Definitsiooni otsimine...',
     found: (name: string) => `Definitsioon: ${name}`,
     notFound: 'Sellele ülesandele vastavat definitsioonifaili ei leitud',
-    moodleId: (assignmentId: string) => `Ülesande MoodleID on: ${assignmentId}`,
+    moodleId: (moodleAssignmentId: string) => `Ülesande MoodleID on: ${moodleAssignmentId}`,
     folderNotChosen: 'Definitsioonide kaust on valimata',
     notLoaded: 'Definitsioonid on laadimata',
     lookupFailed: 'Definitsiooni otsimine ebaõnnestus',

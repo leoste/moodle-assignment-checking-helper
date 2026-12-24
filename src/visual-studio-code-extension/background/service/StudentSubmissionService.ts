@@ -79,13 +79,13 @@ class StudentSubmissionService extends BaseService {
 
     await this.#resetWorkspace()
 
-    const submissionsFolder = studentSubmissionRepository.getSubmissionsFolder()
-    if (!submissionsFolder) {
+    const studentSubmissionsFolder = studentSubmissionRepository.getStudentSubmissionsFolder()
+    if (!studentSubmissionsFolder) {
       logAnnouncer.announceLogError(this, 'no workspace folder open')
       return { status: RESPONSE_STATUS_NO_WORKSPACE, popupText: translations.studentSubmission.noWorkspaceFolder }
     }
 
-    const studentFolder = await studentSubmissionRepository.findStudentFolder(submissionsFolder, studentName)
+    const studentFolder = await studentSubmissionRepository.findStudentFolder(studentSubmissionsFolder, studentName)
     if (!studentFolder) {
       logAnnouncer.announceLogError(this, `no folder found for "${studentName}"`)
       return { status: RESPONSE_STATUS_NOT_FOUND, popupText: translations.studentSubmission.noStudentFolder(studentName) }

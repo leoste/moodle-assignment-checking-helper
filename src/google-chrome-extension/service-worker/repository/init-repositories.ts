@@ -1,10 +1,10 @@
 import type BaseRepository from '@shared/repository/BaseRepository'
-import { assignmentRepository } from './AssignmentRepository'
+import { assignmentDefinitionRepository } from './AssignmentDefinitionRepository'
 import { quizRepository } from './QuizRepository'
 import { directoryHandleRepository } from '../../shared/repository/DirectoryHandleRepository'
 
 export const repositories: readonly BaseRepository[] = [
-  assignmentRepository,
+  assignmentDefinitionRepository,
   quizRepository,
   directoryHandleRepository,
 ]

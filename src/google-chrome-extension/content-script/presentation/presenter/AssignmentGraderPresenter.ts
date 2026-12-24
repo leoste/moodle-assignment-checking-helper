@@ -1,14 +1,14 @@
 import BasePresenter from '@shared/presentation/presenter/BasePresenter'
 import type AssignmentGraderPageManager from '../manager/AssignmentGraderPageManager'
 import CheckingHelperPanelRenderer from '../renderer/CheckingHelperPanelRenderer'
-import { feedbackClient } from '../../communication/client/FeedbackClient'
+import { assignmentDefinitionClient } from '../../communication/client/AssignmentDefinitionClient'
 import { studentSubmissionClient } from '../../communication/client/StudentSubmissionClient'
 import { buildComment, calculateGrade } from '../../business/rules/grading-rules'
 import { getDefaultSelection, getFeedbackView } from '../../business/rules/feedback-rules'
 import { carryOverSelection } from '../../business/rules/selection-rules'
 import deepCopy from '../../../shared/foundation/util/deepCopy'
 import type { Feedback } from '../../../shared/business/types/Feedback'
-import type { DefinitionLookup } from '../../../shared/business/types/DefinitionLookup'
+import type { AssignmentDefinitionLookup } from '../../../shared/business/types/AssignmentDefinitionLookup'
 import type { Status } from '@shared/business/types/Status'
 import { logAnnouncer } from '@shared/communication/announcer/LogAnnouncer'
 import { gradingAnnouncer } from '@shared/communication/announcer/GradingAnnouncer'
@@ -72,13 +72,13 @@ export default class AssignmentGraderPresenter extends BasePresenter {
     const renderer = await this.#insertPanel()
     statusWatcher.subscribe(this.#showStatuses)
 
-    const assignmentId = this.#pageManager.getAssignmentId()
+    const moodleAssignmentId = this.#pageManager.getMoodleAssignmentId()
     gradingAnnouncer.announceStatus(getDefinitionSearchingStatus())
-    const lookup = await feedbackClient.getData(assignmentId)
-    this.#reportDefinition(lookup, assignmentId)
+    const lookup = await assignmentDefinitionClient.lookUpDefinition(moodleAssignmentId)
+    this.#reportDefinition(lookup, moodleAssignmentId)
     this.#feedback = deepCopy(lookup?.definition?.feedback ?? [])
     this.#selection = getDefaultSelection(this.#feedback)
-    logAnnouncer.announceLog(this, `assignment ${assignmentId}: ${this.#feedback.length} feedback group(s)`)
+    logAnnouncer.announceLog(this, `assignment ${moodleAssignmentId}: ${this.#feedback.length} feedback group(s)`)
     await renderer.renderFeedback(getFeedbackView(this.#feedback, this.#selection), this.#commentPrefix)
     this.#feedbackShown = true
 
@@ -91,17 +91,17 @@ export default class AssignmentGraderPresenter extends BasePresenter {
   // Called when the definitions were reloaded in the popup. The lecturer's selections and comment prefix are kept where the new definition allows it.
   async refreshDefinition(): Promise<void> {
     if (!this.#feedbackShown || this.#stopped) return
-    const assignmentId = this.#pageManager.getAssignmentId()
+    const moodleAssignmentId = this.#pageManager.getMoodleAssignmentId()
     gradingAnnouncer.announceStatusCleared(STATUS_TOPIC_BROKEN_DEFINITIONS)
     gradingAnnouncer.announceStatus(getDefinitionSearchingStatus())
-    const lookup = await feedbackClient.getData(assignmentId)
-    this.#reportDefinition(lookup, assignmentId)
+    const lookup = await assignmentDefinitionClient.lookUpDefinition(moodleAssignmentId)
+    this.#reportDefinition(lookup, moodleAssignmentId)
     if (this.#stopped) return
 
     const feedback = deepCopy(lookup?.definition?.feedback ?? [])
     this.#selection = carryOverSelection(this.#feedback, this.#selection, feedback)
     this.#feedback = feedback
-    logAnnouncer.announceLog(this, `assignment ${assignmentId} reloaded: ${this.#feedback.length} feedback group(s)`)
+    logAnnouncer.announceLog(this, `assignment ${moodleAssignmentId} reloaded: ${this.#feedback.length} feedback group(s)`)
     await this.#renderer!.renderFeedback(getFeedbackView(this.#feedback, this.#selection), this.#commentPrefix)
     await this.#renderApplySection()
   }
@@ -142,9 +142,9 @@ export default class AssignmentGraderPresenter extends BasePresenter {
     gradingAnnouncer.announceStatus(getStudentSubmissionStatus(studentName, response ?? RESPONSE_STATUS_ERROR))
   }
 
-  #reportDefinition(lookup: DefinitionLookup | undefined, assignmentId: string): void {
+  #reportDefinition(lookup: AssignmentDefinitionLookup | undefined, moodleAssignmentId: string): void {
     if (this.#stopped) return
-    gradingAnnouncer.announceStatus(getDefinitionStatus(lookup, assignmentId))
+    gradingAnnouncer.announceStatus(getDefinitionStatus(lookup, moodleAssignmentId))
     const brokenDefinitionsStatus = getBrokenDefinitionsStatus(lookup?.brokenFiles ?? [])
     if (brokenDefinitionsStatus) gradingAnnouncer.announceStatus(brokenDefinitionsStatus)
   }

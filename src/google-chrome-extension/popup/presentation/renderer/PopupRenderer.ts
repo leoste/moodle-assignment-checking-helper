@@ -1,7 +1,7 @@
-import type { Assignment } from '../../../shared/business/types/Assignment'
+import type { AssignmentDefinition } from '../../../shared/business/types/AssignmentDefinition'
 import type { FileSourceInfo } from '../../../shared/business/types/FileSourceInfo'
 import BaseRenderer from '@shared/presentation/renderer/BaseRenderer'
-import DefinitionListRenderer from './DefinitionListRenderer'
+import AssignmentDefinitionListRenderer from './AssignmentDefinitionListRenderer'
 import StatusLineRenderer from '@shared/presentation/renderer/StatusLineRenderer'
 import { createAndAddChildElement } from '@shared/foundation/util/element-creation-helper'
 import formatDateTime from '../../../shared/foundation/util/formatDateTime'
@@ -32,7 +32,7 @@ export default class PopupRenderer extends BaseRenderer {
   readonly #reloadPanelHint: HTMLElement
 
   readonly #folderNameElements = new Map<FileSourceInfo, HTMLElement>()
-  #definitionListRenderer: DefinitionListRenderer | undefined
+  #definitionListRenderer: AssignmentDefinitionListRenderer | undefined
   #statusLineRenderer: StatusLineRenderer | undefined
 
   constructor(sources: PopupSource[], callbacks: PopupCallbacks) {
@@ -96,9 +96,9 @@ export default class PopupRenderer extends BaseRenderer {
     this.#refreshTime.textContent = refreshedAt ? formatDateTime(refreshedAt) : translations.fileSource.notRefreshed
   }
 
-  async renderDefinitions(assignments: Assignment[]): Promise<void> {
+  async renderDefinitions(definitions: AssignmentDefinition[]): Promise<void> {
     await this.#definitionListRenderer?.clear()
-    this.#definitionListRenderer = new DefinitionListRenderer(this.#definitionsContainer, assignments)
+    this.#definitionListRenderer = new AssignmentDefinitionListRenderer(this.#definitionsContainer, definitions)
     await this.#definitionListRenderer.render()
   }
 

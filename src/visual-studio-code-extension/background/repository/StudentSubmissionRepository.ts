@@ -7,7 +7,7 @@ import type { SubmissionFile } from '../business/types/SubmissionFile'
 // The students' submissions, downloaded from Moodle into the folder open in VS Code: a folder for every student.
 class StudentSubmissionRepository extends BaseRepository {
   // Undefined when no folder is open in VS Code.
-  getSubmissionsFolder(): vscode.Uri | undefined {
+  getStudentSubmissionsFolder(): vscode.Uri | undefined {
     return workspaceProvider.getRootFolder()
   }
 
@@ -15,10 +15,10 @@ class StudentSubmissionRepository extends BaseRepository {
     return workspaceProvider.isInRootFolder(fileUri)
   }
 
-  async findStudentFolder(submissionsFolder: vscode.Uri, studentName: string): Promise<vscode.Uri | undefined> {
-    const entries = await workspaceProvider.readDirectory(submissionsFolder)
+  async findStudentFolder(studentSubmissionsFolder: vscode.Uri, studentName: string): Promise<vscode.Uri | undefined> {
+    const entries = await workspaceProvider.readDirectory(studentSubmissionsFolder)
     const match = entries.find(entry => entry.isDirectory && isStudentFolder(entry.name, studentName))
-    return match ? vscode.Uri.joinPath(submissionsFolder, match.name) : undefined
+    return match ? vscode.Uri.joinPath(studentSubmissionsFolder, match.name) : undefined
   }
 
   async getFiles(studentFolder: vscode.Uri, withSubfolders: boolean): Promise<SubmissionFile[]> {

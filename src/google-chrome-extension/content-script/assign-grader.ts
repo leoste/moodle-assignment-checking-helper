@@ -7,7 +7,7 @@ import { chromeMessageProvider } from '../shared/foundation/infrastructure/Chrom
 import { chromePortProvider } from '../shared/foundation/infrastructure/ChromePortProvider'
 import { serviceWorkerNewsLink } from '../shared/foundation/infrastructure/ServiceWorkerNewsLink'
 import { webLockProvider } from './foundation/infrastructure/WebLockProvider'
-import { assignmentController } from './communication/controller/AssignmentController'
+import { assignmentDefinitionController } from './communication/controller/AssignmentDefinitionController'
 import { panelController } from './communication/controller/PanelController'
 import { gradingTabController } from './communication/controller/GradingTabController'
 import { assignmentGraderPageListener } from './presentation/listener/AssignmentGraderPageListener'
@@ -19,7 +19,7 @@ chromeMessageProvider.init()
 chromePortProvider.init()
 serviceWorkerNewsLink.init()
 webLockProvider.init()
-assignmentController.init()
+assignmentDefinitionController.init()
 panelController.init()
 gradingTabController.init()
 assignmentGraderPageListener.init()

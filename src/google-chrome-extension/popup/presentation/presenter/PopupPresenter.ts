@@ -1,7 +1,7 @@
 import BasePresenter from '@shared/presentation/presenter/BasePresenter'
 import PopupRenderer, { type PopupSource } from '../renderer/PopupRenderer'
 import { fileCacheClient } from '../../communication/client/FileCacheClient'
-import { assignmentClient } from '../../communication/client/AssignmentClient'
+import { assignmentDefinitionClient } from '../../communication/client/AssignmentDefinitionClient'
 import { panelClient } from '../../communication/client/PanelClient'
 import { directoryHandleRepository } from '../../../shared/repository/DirectoryHandleRepository'
 import { folderAccessService } from '../../service/FolderAccessService'
@@ -9,7 +9,7 @@ import type { FileSourceInfo } from '../../../shared/business/types/FileSourceIn
 import type { FileSourceStatus } from '../../../shared/business/types/FileSourceStatus'
 import type { Status } from '@shared/business/types/Status'
 import { logAnnouncer } from '@shared/communication/announcer/LogAnnouncer'
-import { definitionsAnnouncer } from '@shared/communication/announcer/DefinitionsAnnouncer'
+import { assignmentDefinitionsAnnouncer } from '@shared/communication/announcer/AssignmentDefinitionsAnnouncer'
 import { statusWatcher } from '@shared/communication/watcher/StatusWatcher'
 import {
   getBrokenDefinitionsStatus,
@@ -55,8 +55,8 @@ export default class PopupPresenter extends BasePresenter {
   #onReloadPanel = async (): Promise<void> => {
     const reloaded = await panelClient.reloadPanel()
     logAnnouncer.announceLog(this, reloaded ? 'panel reloaded' : 'no panel to reload in the active tab')
-    if (reloaded) definitionsAnnouncer.announceStatusCleared(STATUS_TOPIC_PANEL)
-    else definitionsAnnouncer.announceStatus(getPanelNotActivatedStatus())
+    if (reloaded) assignmentDefinitionsAnnouncer.announceStatusCleared(STATUS_TOPIC_PANEL)
+    else assignmentDefinitionsAnnouncer.announceStatus(getPanelNotActivatedStatus())
   }
 
   #onSelectFolder = async (source: FileSourceInfo): Promise<void> => {
@@ -67,13 +67,13 @@ export default class PopupPresenter extends BasePresenter {
 
     try {
       this.#renderer?.setRefreshing(true)
-      definitionsAnnouncer.announceStatus(getDefinitionsLoadingStatus())
+      assignmentDefinitionsAnnouncer.announceStatus(getDefinitionsLoadingStatus())
       const refreshed = await folderAccessService.refreshSource(source)
       logAnnouncer.announceLog(this, `${source.cacheKey} ${refreshed ? 'refreshed' : 'not refreshed (no permission)'} after folder selection`)
       this.#renderer?.setRefreshing(false)
       await this.#showCacheState(await fileCacheClient.getFileSources())
-      if (refreshed) await assignmentClient.notifyAssignmentsUpdated()
-      else definitionsAnnouncer.announceStatus(getNoFolderPermissionStatus())
+      if (refreshed) await assignmentDefinitionClient.notifyDefinitionsUpdated()
+      else assignmentDefinitionsAnnouncer.announceStatus(getNoFolderPermissionStatus())
     } catch (err) {
       this.#showLoadingFailed(err)
     }
@@ -83,7 +83,7 @@ export default class PopupPresenter extends BasePresenter {
     try {
       const sources = await fileCacheClient.getFileSources()
       this.#renderer?.setRefreshing(true)
-      definitionsAnnouncer.announceStatus(getDefinitionsLoadingStatus())
+      assignmentDefinitionsAnnouncer.announceStatus(getDefinitionsLoadingStatus())
       let anyRefreshed = false
       let permissionRefused = false
       for (const source of sources) {
@@ -94,8 +94,8 @@ export default class PopupPresenter extends BasePresenter {
       }
       this.#renderer?.setRefreshing(false)
       await this.#showCacheState(await fileCacheClient.getFileSources())
-      if (anyRefreshed) await assignmentClient.notifyAssignmentsUpdated()
-      if (permissionRefused) definitionsAnnouncer.announceStatus(getNoFolderPermissionStatus())
+      if (anyRefreshed) await assignmentDefinitionClient.notifyDefinitionsUpdated()
+      if (permissionRefused) assignmentDefinitionsAnnouncer.announceStatus(getNoFolderPermissionStatus())
     } catch (err) {
       this.#showLoadingFailed(err)
     }
@@ -104,22 +104,22 @@ export default class PopupPresenter extends BasePresenter {
   #showLoadingFailed(err: unknown): void {
     logAnnouncer.announceLogError(this, 'loading the definitions failed', err)
     this.#renderer?.setRefreshing(false)
-    definitionsAnnouncer.announceStatus(getDefinitionsLoadingFailedStatus())
+    assignmentDefinitionsAnnouncer.announceStatus(getDefinitionsLoadingFailedStatus())
   }
 
   async #showCacheState(sources: FileSourceStatus[]): Promise<void> {
     const updatedAts = sources.map(s => s.updatedAt).filter(t => t !== null)
     this.#renderer?.setRefreshTime(updatedAts.length > 0 ? new Date(Math.max(...updatedAts)) : null)
 
-    const { assignments, brokenFiles } = await assignmentClient.getAllAssignments()
-    logAnnouncer.announceLog(this, `${assignments.length} definition(s)`)
-    await this.#renderer?.renderDefinitions(assignments)
+    const { definitions, brokenFiles } = await assignmentDefinitionClient.getAllDefinitions()
+    logAnnouncer.announceLog(this, `${definitions.length} definition(s)`)
+    await this.#renderer?.renderDefinitions(definitions)
 
     const loaded = sources.every(s => s.updatedAt !== null)
-    definitionsAnnouncer.announceStatus(getDefinitionsFolderStatus(await this.#areFoldersChosen(sources), loaded, assignments.length))
+    assignmentDefinitionsAnnouncer.announceStatus(getDefinitionsFolderStatus(await this.#areFoldersChosen(sources), loaded, definitions.length))
     const brokenDefinitionsStatus = getBrokenDefinitionsStatus(brokenFiles)
-    if (brokenDefinitionsStatus) definitionsAnnouncer.announceStatus(brokenDefinitionsStatus)
-    else definitionsAnnouncer.announceStatusCleared(STATUS_TOPIC_BROKEN_DEFINITIONS)
+    if (brokenDefinitionsStatus) assignmentDefinitionsAnnouncer.announceStatus(brokenDefinitionsStatus)
+    else assignmentDefinitionsAnnouncer.announceStatusCleared(STATUS_TOPIC_BROKEN_DEFINITIONS)
   }
 
   async #areFoldersChosen(sources: FileSourceInfo[]): Promise<boolean> {

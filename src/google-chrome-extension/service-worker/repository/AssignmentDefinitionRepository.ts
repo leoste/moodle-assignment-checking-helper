@@ -1,24 +1,27 @@
-import type { Assignment } from '../../shared/business/types/Assignment'
-import type { BrokenFile } from '../../shared/business/types/BrokenFile'
-import type { Definitions } from '../../shared/business/types/Definitions'
+import type { AssignmentDefinition } from '../../shared/business/types/AssignmentDefinition'
+import type { AssignmentDefinitions } from '../../shared/business/types/AssignmentDefinitions'
+import type { BrokenAssignmentDefinitionFile } from '../../shared/business/types/BrokenAssignmentDefinitionFile'
 import type { FileSourceInfo } from '../../shared/business/types/FileSourceInfo'
 import FileCacheRepository from './FileCacheRepository'
 import checkAgainstSample from '../../shared/foundation/util/checkAgainstSample'
 import sampleDefinition from '../../../definitions/sample-definition.json'
 import { translations } from '@shared/business/translations/translations'
 import { logAnnouncer } from '@shared/communication/announcer/LogAnnouncer'
-import { ASSIGNMENT_DIRECTORY_HANDLE_KEY, ASSIGNMENT_FILE_CACHE_KEY } from '../../shared/foundation/constants/storage'
+import {
+  ASSIGNMENT_DEFINITIONS_FILE_CACHE_KEY,
+  ASSIGNMENT_DEFINITIONS_FOLDER_HANDLE_KEY,
+} from '../../shared/foundation/constants/storage'
 
-class AssignmentRepository extends FileCacheRepository {
+class AssignmentDefinitionRepository extends FileCacheRepository {
   readonly fileSourceInfo: FileSourceInfo = {
     displayName: translations.definitions.folderName,
-    directoryHandleKey: ASSIGNMENT_DIRECTORY_HANDLE_KEY,
-    cacheKey: ASSIGNMENT_FILE_CACHE_KEY,
+    directoryHandleKey: ASSIGNMENT_DEFINITIONS_FOLDER_HANDLE_KEY,
+    cacheKey: ASSIGNMENT_DEFINITIONS_FILE_CACHE_KEY,
   }
 
-  async getAllDefinitions(): Promise<Definitions> {
-    const assignments: Assignment[] = []
-    const brokenFiles: BrokenFile[] = []
+  async getAllDefinitions(): Promise<AssignmentDefinitions> {
+    const definitions: AssignmentDefinition[] = []
+    const brokenFiles: BrokenAssignmentDefinitionFile[] = []
     for (const file of await this.getFiles()) {
       let definition: unknown
       try {
@@ -35,10 +38,10 @@ class AssignmentRepository extends FileCacheRepository {
         brokenFiles.push({ name: file.name, mismatch: mismatches[0] })
         continue
       }
-      assignments.push(definition as Assignment)
+      definitions.push(definition as AssignmentDefinition)
     }
-    return { assignments, brokenFiles }
+    return { definitions, brokenFiles }
   }
 }
 
-export const assignmentRepository = new AssignmentRepository()
+export const assignmentDefinitionRepository = new AssignmentDefinitionRepository()

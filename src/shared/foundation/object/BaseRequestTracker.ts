@@ -19,6 +19,10 @@ export default abstract class BaseRequestTracker<TMessage extends object, TAnswe
 
   // The connection closed, so no answers will come.
   cancelAll(): void {
+    if (this.#requests.size === 0) {
+      logAnnouncer.announceLog(this, 'connection closed, no pending requests')
+      return
+    }
     logAnnouncer.announceLogError(this, `connection lost, cancelling ${this.#requests.size} pending request(s)`)
     this.#requests.forEach((req) => {
       clearTimeout(req.timer)

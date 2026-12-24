@@ -4,7 +4,7 @@ import BaseRenderer from '@shared/presentation/renderer/BaseRenderer'
 import FeedbackPartRenderer from './FeedbackPartRenderer'
 import { translations } from '@shared/business/translations/translations'
 
-export default classFeedbackPartListRenderer extends BaseRenderer {
+export default class FeedbackPartListRenderer extends BaseRenderer {
   readonly #parentElement: HTMLElement
   readonly #feedback: FeedbackView
   readonly #onPartToggled: (partIndex: number, selected: boolean) => void
@@ -22,12 +22,12 @@ export default classFeedbackPartListRenderer extends BaseRenderer {
   }
 
   protected createRoot(): HTMLElement {
-    return createAndAddChildElement(this.#parentElement, 'div', 'common-answer-section')
+    return createAndAddChildElement(this.#parentElement, 'div', 'checking-helper-common-answer-section')
   }
 
   protected async renderContent(root: HTMLElement) {
     createAndAddChildElement(root, 'h3', null, `${this.#feedback.title} (${translations.feedback.points(this.#feedback.intended_max_points)})`)
-    const list = createAndAddChildElement(root, 'ul', 'common-answer-list')
+    const list = createAndAddChildElement(root, 'ul', 'checking-helper-common-answer-list')
 
     for (const [index, part] of this.#feedback.parts.entries()) {
       await new FeedbackPartRenderer(list, part, selected => this.#onPartToggled(index, selected)).render()

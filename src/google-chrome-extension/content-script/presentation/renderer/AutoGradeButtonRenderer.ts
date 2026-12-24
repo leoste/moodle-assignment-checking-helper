@@ -2,7 +2,7 @@ import { createAndAddChildElement } from '@shared/foundation/util/element-creati
 import BaseRenderer from '@shared/presentation/renderer/BaseRenderer'
 import { translations } from '@shared/business/translations/translations'
 
-export default classAutoGradeButtonRenderer extends BaseRenderer {
+export default class AutoGradeButtonRenderer extends BaseRenderer {
   readonly #parentElement: HTMLElement
   readonly #onClick: () => void
 
@@ -16,7 +16,7 @@ export default classAutoGradeButtonRenderer extends BaseRenderer {
     const button = createAndAddChildElement(
       this.#parentElement,
       'button',
-      ['auto-max-button', 'checking-helper-button', 'checking-helper-interactive'],
+      ['checking-helper-auto-max-button', 'checking-helper-button', 'checking-helper-interactive'],
       translations.quizAutoGrade.assignMaxPoints,
     )
     button.addEventListener('click', this.#onClick)

@@ -11,7 +11,7 @@ export interface FeedbackSectionCallbacks {
   onTakeOver: () => void
 }
 
-export default classFeedbackSectionRenderer extends BaseRenderer {
+export default class FeedbackSectionRenderer extends BaseRenderer {
   readonly #parentElement: HTMLElement
   readonly #callbacks: FeedbackSectionCallbacks
 
@@ -26,7 +26,7 @@ export default classFeedbackSectionRenderer extends BaseRenderer {
   }
 
   protected createRoot(): HTMLElement {
-    return createAndAddChildElement(this.#parentElement, 'div', ['feedback-subpanel', 'checking-helper-subpanel'])
+    return createAndAddChildElement(this.#parentElement, 'div', ['checking-helper-feedback-subpanel', 'checking-helper-subpanel'])
   }
 
   protected async renderContent(root: HTMLElement) {
@@ -55,7 +55,7 @@ export default classFeedbackSectionRenderer extends BaseRenderer {
 
   async renderGradingElsewhere() {
     await this.#clearFeedback()
-    this.#messageElement = createAndAddChildElement(this.element, 'div', 'grading-elsewhere')
+    this.#messageElement = createAndAddChildElement(this.element, 'div', 'checking-helper-grading-elsewhere')
     createAndAddChildElement(this.#messageElement, 'div', null, translations.feedback.gradingElsewhere)
     const takeOverButton = createAndAddChildElement(
       this.#messageElement,

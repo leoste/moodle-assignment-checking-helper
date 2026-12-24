@@ -2,6 +2,7 @@ import type { Feedback } from '../../../shared/business/types/Feedback'
 import { getPartCommentText, getPartPoints } from './feedback-rules'
 
 const MIN_GRADE = 0
+const GRADE_STEPS_PER_POINT = 10
 
 export function calculateGrade(feedback: Feedback[], selection: boolean[][]): number {
   const totalPoints = feedback.reduce((sum, group, groupIndex) => {
@@ -9,7 +10,11 @@ export function calculateGrade(feedback: Feedback[], selection: boolean[][]): nu
       return ps + getPartPoints(part, selection[groupIndex][partIndex])
     }, 0)
   }, 0)
-  return Math.max(totalPoints, MIN_GRADE)
+  return Math.max(roundGrade(totalPoints), MIN_GRADE)
+}
+
+function roundGrade(grade: number): number {
+  return Math.round(grade * GRADE_STEPS_PER_POINT) / GRADE_STEPS_PER_POINT
 }
 
 export function buildComment(prefix: string, feedback: Feedback[], selection: boolean[][]): string {

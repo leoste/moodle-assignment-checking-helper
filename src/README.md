@@ -29,3 +29,7 @@ The user has to download all student submissions onto their local disk themselve
 
 See [`/docs/architecture.md`](/docs/architecture.md) for a detailed breakdown.
 It's crucial that you follow the architecture precisely when developing.
+
+# Future concerns
+
+- Take into use student id between chrome and vscode to avoid issues when two students have the exact same name.

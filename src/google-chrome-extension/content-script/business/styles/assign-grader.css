@@ -43,7 +43,7 @@ div.checking-helper-bottom-strip {
 }
 
 /* The first column is as wide as the apply button. The line below separates it from the status line. */
-div.apply-section {
+div.checking-helper-apply-section {
   display: grid;
   grid-template-columns: 11.3em 1fr;
   gap: 0.67em;
@@ -56,22 +56,22 @@ div.checking-helper-status-line {
   padding: 0.4em 0;
 }
 
-div.apply-section div.text-section {
+div.checking-helper-apply-section div.checking-helper-text-section {
   padding: 0.67em;
   min-width: 0;
 }
 
-div.apply-comment {
+div.checking-helper-apply-comment {
   max-height: 6em;
   overflow-y: auto;
 }
 
-button.apply-button {
+button.checking-helper-apply-button {
   width: 100%;
   box-sizing: border-box;
 }
 
-div.grading-elsewhere button {
+div.checking-helper-grading-elsewhere button {
   margin-top: 1.35em;
 }
 
@@ -85,63 +85,57 @@ div[data-region="grade-panel"] {
   width: 20% !important;
 }
 
-.feedback-subpanel {
+.checking-helper-feedback-subpanel {
   margin: 10px;
 }
 
-.feedback-subpanel {
+.checking-helper-feedback-subpanel {
   grid-column: 1 / 2;
   grid-row: 1 / 2;
   height: auto;
 }
 
-.feedback-subpanel > h2,
-.feedback-subpanel > div.checking-helper-hint {
+.checking-helper-feedback-subpanel > h2,
+.checking-helper-feedback-subpanel > div.checking-helper-hint {
   column-span: all;
 }
 
-.feedback-subpanel > div.checking-helper-hint {
+.checking-helper-feedback-subpanel > div.checking-helper-hint {
   margin-bottom: 0.67em;
 }
 
 @container (min-width: 1000px) {
-  .feedback-subpanel {
+  .checking-helper-feedback-subpanel {
     column-count: 2;
   }
 }
 
-div.common-answer-section {
+div.checking-helper-common-answer-section {
   break-inside: avoid;
 }
 
 
 /* -------- */
 
-*div.common-answer-section {
-  min-height: 6em;
-  grid-column: 2;
-  grid-row: 1 / span 2;
-}
-
-ul.common-answer-list {
+ul.checking-helper-common-answer-list {
   padding-inline-start: 0em;
 }
 
-li.clickable-list-item {
+li.checking-helper-clickable-list-item {
   list-style: none;
   margin-bottom: 0.67em;
 }
 
-li.clickable-list-item > div.item-container {
+li.checking-helper-clickable-list-item > div.checking-helper-item-container {
   cursor: pointer;
 }
 
-.item-container {
+.checking-helper-item-container {
   display: flex;
   align-items: center;
 }
 
-div.text-section {
+div.checking-helper-text-section {
   border: 1px solid black;
   padding: 1.3em;
   display: inline-block;
@@ -150,27 +144,22 @@ div.text-section {
   white-space: pre-wrap;
 }
 
-div.buttons-section {
+div.checking-helper-buttons-section {
   display: inline-block;
   padding-left: 0.76em;
   width: 11.3em;
   height: 3.8em;
 }
 
-button.add-button {
-  width: 100%;
+img.checking-helper-add-button {
   height: 100%;
 }
 
-img.add-button {
-  height: 100%;
-}
-
-.inactive {
+.checking-helper-inactive {
   filter: grayscale(100%);
 }
 
-img.active {
+img.checking-helper-active {
   filter: none;
   box-shadow: 0px 0px 3.73em 1.83em var(--checking-helper-glow-color);
   border-radius: 50%;
@@ -180,12 +169,12 @@ div.checking-helper-subpanel h2 {
   margin-bottom: 1.35em;
 }
 
-div.comment-prefix-section {
+div.checking-helper-comment-prefix-section {
   break-inside: avoid;
   margin-bottom: 0.67em;
 }
 
-textarea.comment-prefix-textarea {
+textarea.checking-helper-comment-prefix-textarea {
   flex: 1;
   min-width: 8.3em;
   border: 1px solid black;

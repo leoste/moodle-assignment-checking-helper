@@ -1,9 +1,9 @@
-import LocalStorageRepository from '../../shared/repository/LocalStorageRepository'
+import ChromeStorageRepository from '../../shared/repository/ChromeStorageRepository'
 import type { AutoGradeId } from '../../shared/business/types/AutoGradeId'
 import type { AutoGradeKey } from '../../shared/business/types/StorageSchema'
 import { AUTO_GRADE_KEY_PREFIX } from '../../shared/foundation/constants/storage'
 
-class QuizRepository extends LocalStorageRepository {
+class QuizRepository extends ChromeStorageRepository {
   #key(id: AutoGradeId): AutoGradeKey {
     return `${AUTO_GRADE_KEY_PREFIX}:${id.quizId}:${id.questionNumber}:${id.attemptId}`
   }

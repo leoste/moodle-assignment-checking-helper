@@ -6,7 +6,7 @@ export interface ApplySectionCallbacks {
   onApply: () => void
 }
 
-export default classApplySectionRenderer extends BaseRenderer {
+export default class ApplySectionRenderer extends BaseRenderer {
   readonly #parentElement: HTMLElement
   readonly #callbacks: ApplySectionCallbacks
 
@@ -21,18 +21,18 @@ export default classApplySectionRenderer extends BaseRenderer {
   }
 
   protected createRoot(): HTMLElement {
-    return createAndAddChildElement(this.#parentElement, 'div', 'apply-section')
+    return createAndAddChildElement(this.#parentElement, 'div', 'checking-helper-apply-section')
   }
 
   // A 2×2 grid: the grade and the comment, then the button and the hint.
   protected async renderContent(root: HTMLElement) {
-    this.#gradeElement = createAndAddChildElement(root, 'div', ['text-section', 'apply-grade'])
-    this.#commentElement = createAndAddChildElement(root, 'div', ['text-section', 'apply-comment'])
+    this.#gradeElement = createAndAddChildElement(root, 'div', ['checking-helper-text-section', 'checking-helper-apply-grade'])
+    this.#commentElement = createAndAddChildElement(root, 'div', ['checking-helper-text-section', 'checking-helper-apply-comment'])
 
     const button = createAndAddChildElement(
       root,
       'button',
-      ['apply-button', 'checking-helper-button', 'checking-helper-interactive'],
+      ['checking-helper-apply-button','checking-helper-button', 'checking-helper-interactive'],
       translations.apply.button,
     ) as HTMLButtonElement
     button.type = 'button'

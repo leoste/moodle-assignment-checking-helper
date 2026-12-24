@@ -5,8 +5,10 @@ import BaseRenderer from '@shared/presentation/renderer/BaseRenderer'
 import { translations } from '@shared/business/translations/translations'
 
 const ADD_BUTTON_IMAGE_PATH = 'images/double-thumbs-up-emoji.png'
+const ACTIVE_CLASS = 'checking-helper-active'
+const INACTIVE_CLASS = 'checking-helper-inactive'
 
-export default classFeedbackPartRenderer extends BaseRenderer {
+export default class FeedbackPartRenderer extends BaseRenderer {
   readonly #list: HTMLElement
   readonly #part: FeedbackPartView
   readonly #onToggled: (selected: boolean) => void
@@ -24,15 +26,19 @@ export default classFeedbackPartRenderer extends BaseRenderer {
   }
 
   protected createRoot(): HTMLElement {
-    return createAndAddChildElement(this.#list, 'li', 'clickable-list-item')
+    return createAndAddChildElement(this.#list, 'li', 'checking-helper-clickable-list-item')
   }
 
   protected async renderContent(root: HTMLElement) {
-    const container = createAndAddChildElement(root, 'div', ['item-container', 'checking-helper-interactive'])
-    createAndAddChildElement(container, 'div', 'text-section', this.#getDisplayText())
-    const buttonsSection = createAndAddChildElement(container, 'div', 'buttons-section')
+    const container = createAndAddChildElement(root, 'div', ['checking-helper-item-container', 'checking-helper-interactive'])
+    createAndAddChildElement(container, 'div', 'checking-helper-text-section', this.#getDisplayText())
+    const buttonsSection = createAndAddChildElement(container, 'div', 'checking-helper-buttons-section')
 
-    this.#addButton = createAndAddChildImage(buttonsSection, ADD_BUTTON_IMAGE_PATH, ['add-button', this.#selected ? 'active' : 'inactive'])
+    this.#addButton = createAndAddChildImage(
+      buttonsSection,
+      ADD_BUTTON_IMAGE_PATH,
+      ['checking-helper-add-button', this.#selected ? ACTIVE_CLASS : INACTIVE_CLASS],
+    )
     container.addEventListener('click', this.#toggle)
   }
 
@@ -51,8 +57,8 @@ export default classFeedbackPartRenderer extends BaseRenderer {
 
   #toggle = (): void => {
     this.#selected = !this.#selected
-    this.#addButton!.classList.toggle('active', this.#selected)
-    this.#addButton!.classList.toggle('inactive', !this.#selected)
+    this.#addButton!.classList.toggle(ACTIVE_CLASS, this.#selected)
+    this.#addButton!.classList.toggle(INACTIVE_CLASS, !this.#selected)
     this.#onToggled(this.#selected)
   }
 }

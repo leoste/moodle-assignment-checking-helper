@@ -6,7 +6,6 @@ import { studentSubmissionClient } from '../../communication/client/StudentSubmi
 import { buildComment, calculateGrade } from '../../business/rules/grading-rules'
 import { getDefaultSelection, getFeedbackView } from '../../business/rules/feedback-rules'
 import { carryOverSelection } from '../../business/rules/selection-rules'
-import deepCopy from '../../../shared/foundation/util/deepCopy'
 import type { Feedback } from '../../../shared/business/types/Feedback'
 import type { AssignmentDefinitionLookup } from '../../../shared/business/types/AssignmentDefinitionLookup'
 import type { Status } from '@shared/business/types/Status'
@@ -76,7 +75,7 @@ export default class AssignmentGraderPresenter extends BasePresenter {
     gradingAnnouncer.announceStatus(getDefinitionSearchingStatus())
     const lookup = await assignmentDefinitionClient.lookUpDefinition(moodleAssignmentId)
     this.#reportDefinition(lookup, moodleAssignmentId)
-    this.#feedback = deepCopy(lookup?.definition?.feedback ?? [])
+    this.#feedback = lookup?.definition?.feedback ?? []
     this.#selection = getDefaultSelection(this.#feedback)
     logAnnouncer.announceLog(this, `assignment ${moodleAssignmentId}: ${this.#feedback.length} feedback group(s)`)
     await renderer.renderFeedback(getFeedbackView(this.#feedback, this.#selection), this.#commentPrefix)
@@ -98,7 +97,7 @@ export default class AssignmentGraderPresenter extends BasePresenter {
     this.#reportDefinition(lookup, moodleAssignmentId)
     if (this.#stopped) return
 
-    const feedback = deepCopy(lookup?.definition?.feedback ?? [])
+    const feedback = lookup?.definition?.feedback ?? []
     this.#selection = carryOverSelection(this.#feedback, this.#selection, feedback)
     this.#feedback = feedback
     logAnnouncer.announceLog(this, `assignment ${moodleAssignmentId} reloaded: ${this.#feedback.length} feedback group(s)`)

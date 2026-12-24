@@ -47,7 +47,7 @@ export const translations = {
     notLoaded: 'Definitsioonid on laadimata',
     lookupFailed: 'Definitsiooni otsimine ebaõnnestus',
     loaded: (count: number) => `Laetud definitsioone: ${count}`,
-    loadingFailed: 'Definitsioonide laadimine ebaõnnestus. Kui kaust on teisaldatud või kustutatud, vali see uuesti.',
+    loadingFailed: 'Definitsioonide laadimine ebaõnnestus. Proovi uuesti või vali kaust uuesti.',
     noPermission: 'Kausta lugemiseks puudub luba. Luba küsitakse järgmisel definitsioonide laadimisel uuesti.',
     brokenFiles: (files: string) => `Vigased definitsioonifailid: ${files}`,
     brokenFile: (fileName: string, problem: string) => `${fileName} (${problem})`,

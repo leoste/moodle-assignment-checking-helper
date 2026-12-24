@@ -12,9 +12,11 @@ class FileCacheService extends BaseService {
     })))
   }
 
-  async updateCache(cacheKey: FileCacheKey, files: CachedFile[]): Promise<void> {
+  async updateCache(cacheKey: FileCacheKey, files: CachedFile[]): Promise<boolean> {
     const repo = FileCacheRepository.getRegistry().find(r => r.fileSourceInfo.cacheKey === cacheKey)
-    await repo?.setFiles(files)
+    if (!repo) return false
+    await repo.setFiles(files)
+    return true
   }
 }
 

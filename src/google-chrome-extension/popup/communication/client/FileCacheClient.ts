@@ -9,8 +9,9 @@ class FileCacheClient extends ChromeMessageClient {
     return this.send<FileSourceStatus[]>(fileCacheChromeMessageGenerator.getFileSourcesMessage())
   }
 
-  async updateCache(cacheKey: FileCacheKey, files: CachedFile[]): Promise<void> {
-    await this.send(fileCacheChromeMessageGenerator.getUpdateCacheMessage(cacheKey, files))
+  async updateCache(cacheKey: FileCacheKey, files: CachedFile[]): Promise<boolean> {
+    const saved = await this.send<boolean | undefined>(fileCacheChromeMessageGenerator.getUpdateCacheMessage(cacheKey, files))
+    return saved === true
   }
 }
 

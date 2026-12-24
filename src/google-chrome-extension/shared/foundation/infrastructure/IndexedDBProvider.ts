@@ -41,6 +41,7 @@ class IndexedDBProvider extends BaseInfrastructure {
       const request = action(tx.objectStore(STORE_NAME))
       tx.oncomplete = () => resolve(request.result)
       tx.onerror = () => reject(tx.error)
+      tx.onabort = () => reject(tx.error)
     })
   }
 

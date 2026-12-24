@@ -8,9 +8,9 @@ class FileCacheController extends ChromeMessageController {
       fileCacheService.getFileSources()
     )
 
-    this.addMessageHandler(FILES_UPDATE_CACHE, async ({ cacheKey, files }) => {
-      await fileCacheService.updateCache(cacheKey, files)
-    })
+    this.addMessageHandler(FILES_UPDATE_CACHE, async ({ cacheKey, files }) =>
+      fileCacheService.updateCache(cacheKey, files)
+    )
   }
 }
 

@@ -22,7 +22,7 @@ class FolderAccessService extends BaseService {
     if (!handle) return false
     if (!await fileSystemAccessProvider.requestReadPermission(handle)) return false
     const files = await fileSystemAccessProvider.readFiles(handle)
-    await fileCacheClient.updateCache(source.cacheKey, files)
+    if (!await fileCacheClient.updateCache(source.cacheKey, files)) throw new Error(`${source.cacheKey} could not be saved`)
     return true
   }
 }

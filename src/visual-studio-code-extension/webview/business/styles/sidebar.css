@@ -51,3 +51,7 @@ label.setting-toggle {
   padding: 0.67em;
   cursor: pointer;
 }
+
+label.setting-toggle + label.setting-toggle {
+  margin-top: 0.67em;
+}

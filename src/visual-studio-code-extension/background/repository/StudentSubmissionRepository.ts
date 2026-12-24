@@ -11,6 +11,10 @@ class StudentSubmissionRepository extends BaseRepository {
     return workspaceProvider.getRootFolder()
   }
 
+  isSubmissionFile(fileUri: vscode.Uri): boolean {
+    return workspaceProvider.isInRootFolder(fileUri)
+  }
+
   async findStudentFolder(submissionsFolder: vscode.Uri, studentName: string): Promise<vscode.Uri | undefined> {
     const entries = await workspaceProvider.readDirectory(submissionsFolder)
     const match = entries.find(entry => entry.isDirectory && isStudentFolder(entry.name, studentName))

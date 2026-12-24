@@ -11,6 +11,10 @@ class WorkspaceProvider extends BaseInfrastructure {
     return folders[0].uri
   }
 
+  isInRootFolder(uri: vscode.Uri): boolean {
+    return vscode.workspace.getWorkspaceFolder(uri)?.index === 0
+  }
+
   async readDirectory(dirUri: vscode.Uri): Promise<WorkspaceEntry[]> {
     const entries = await vscode.workspace.fs.readDirectory(dirUri)
     return entries.map(([name, type]) => ({

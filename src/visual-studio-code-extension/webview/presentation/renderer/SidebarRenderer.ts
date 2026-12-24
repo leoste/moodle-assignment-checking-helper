@@ -7,6 +7,7 @@ import type { Settings } from '../../../shared/business/types/Settings'
 
 export interface SidebarCallbacks {
   onOpenSubDirectoriesChanged: (openSubDirectories: boolean) => void
+  onSaveModifiedFilesChanged: (saveModifiedFiles: boolean) => void
   onTakeOver: () => void
 }
 
@@ -15,6 +16,7 @@ export default class SidebarRenderer extends BaseRenderer {
   readonly #callbacks: SidebarCallbacks
 
   #openSubDirectoriesToggle: SettingToggleRenderer | undefined
+  #saveModifiedFilesToggle: SettingToggleRenderer | undefined
   #takeOverButton: HTMLButtonElement | undefined
   #statusLineRenderer: StatusLineRenderer | undefined
 
@@ -38,6 +40,12 @@ export default class SidebarRenderer extends BaseRenderer {
       this.#callbacks.onOpenSubDirectoriesChanged,
     )
     await this.#openSubDirectoriesToggle.render()
+    this.#saveModifiedFilesToggle = new SettingToggleRenderer(
+      settingsSection,
+      translations.sidebar.saveModifiedFiles,
+      this.#callbacks.onSaveModifiedFilesChanged,
+    )
+    await this.#saveModifiedFilesToggle.render()
 
     const connectionSection = createAndAddChildElement(scrollArea, 'div', 'checking-helper-sidebar-section')
     createAndAddChildElement(connectionSection, 'h2', null, translations.sidebar.connectionTitle)
@@ -62,6 +70,7 @@ export default class SidebarRenderer extends BaseRenderer {
 
   setSettings(settings: Settings): void {
     this.#openSubDirectoriesToggle?.setChecked(settings.openSubDirectories)
+    this.#saveModifiedFilesToggle?.setChecked(settings.saveModifiedFiles)
   }
 
   // Greyed out in the window that receives the students.

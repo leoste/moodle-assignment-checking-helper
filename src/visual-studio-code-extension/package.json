@@ -39,6 +39,11 @@
           "type": "boolean",
           "default": true,
           "description": "%setting.openSubDirectories.description%"
+        },
+        "moodle-helper.saveModifiedFiles": {
+          "type": "boolean",
+          "default": true,
+          "description": "%setting.saveModifiedFiles.description%"
         }
       }
     },

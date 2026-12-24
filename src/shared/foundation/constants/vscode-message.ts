@@ -8,6 +8,7 @@ export const RESPONSE_STATUS_UNHANDLED = 'unhandled'
 export const RESPONSE_STATUS_NOT_FOUND = 'not-found'
 export const RESPONSE_STATUS_NO_WORKSPACE = 'no-workspace'
 export const RESPONSE_STATUS_NOTHING_OPENED = 'nothing-opened'
+export const RESPONSE_STATUS_REPLACED = 'replaced'
 
 // Outcomes of a request that got no response, decided by the Chrome extension.
 export const REQUEST_STATUS_UNREACHABLE = 'unreachable'

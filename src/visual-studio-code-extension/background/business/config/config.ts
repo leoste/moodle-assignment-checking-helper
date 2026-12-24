@@ -1,5 +1,7 @@
 export const MAX_AUTO_OPENED_FILES = 20
 
+export const PREVIOUS_OPENING_TIME_LIMIT_MS = 20_000
+
 export const BLACKLISTED_FOLDER_NAMES = new Set(['.idea', '.venv'])
 
 export const SAFE_BINARY_EXTENSIONS = new Set([

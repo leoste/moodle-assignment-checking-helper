@@ -10,7 +10,9 @@ import {
   RESPONSE_STATUS_NOT_FOUND,
   RESPONSE_STATUS_NOTHING_OPENED,
   RESPONSE_STATUS_OK,
+  RESPONSE_STATUS_REPLACED,
 } from '@shared/foundation/constants/vscode-message'
+import { PREVIOUS_OPENING_TIME_LIMIT_MS } from '../business/config/config'
 import { canOpenMoreFiles, getEditorColumnOffset, isBinaryFile } from '../business/rules/student-files-rules'
 import { settingsRepository } from '../repository/SettingsRepository'
 import { studentSubmissionRepository } from '../repository/StudentSubmissionRepository'
@@ -26,14 +28,50 @@ interface OpenResult {
 }
 
 class StudentSubmissionService extends BaseService {
-  async openStudentSubmission(studentName: string): Promise<VsCodeResponseStatus> {
+  #latestRequest = 0
+  #latestOpening: Promise<void> = Promise.resolve()
+
+  openStudentSubmission(studentName: string): Promise<VsCodeResponseStatus> {
+    const request = ++this.#latestRequest
+    const opening = this.#openAfter(this.#latestOpening, request, studentName)
+    this.#latestOpening = opening.then(() => {}, () => {})
+    return opening
+  }
+
+  async #openAfter(previousOpening: Promise<void>, request: number, studentName: string): Promise<VsCodeResponseStatus> {
     studentSubmissionAnnouncer.announceStatus(getStudentSubmissionOpeningStatus(studentName))
-    const { status, popupText } = await this.#open(studentName)
+    await this.#waitForPrevious(previousOpening)
+    if (this.#isReplaced(request)) return this.#reportReplaced(studentName)
+
+    const { status, popupText } = await this.#open(request, studentName)
+    if (this.#isReplaced(request)) return this.#reportReplaced(studentName)
+
     studentSubmissionAnnouncer.announceStatus({ ...getStudentSubmissionStatus(studentName, status), popupText })
     return status
   }
 
-  async #open(studentName: string): Promise<OpenResult> {
+  async #waitForPrevious(previousOpening: Promise<void>): Promise<void> {
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const timeLimit = new Promise<void>(resolve => {
+      timer = setTimeout(() => {
+        logAnnouncer.announceLogError(this, 'the previous opening did not stop in time, continuing without it')
+        resolve()
+      }, PREVIOUS_OPENING_TIME_LIMIT_MS)
+    })
+    await Promise.race([previousOpening, timeLimit])
+    clearTimeout(timer)
+  }
+
+  #isReplaced(request: number): boolean {
+    return request !== this.#latestRequest
+  }
+
+  #reportReplaced(studentName: string): VsCodeResponseStatus {
+    logAnnouncer.announceLog(this, `opening "${studentName}" was replaced by a newer request`)
+    return RESPONSE_STATUS_REPLACED
+  }
+
+  async #open(request: number, studentName: string): Promise<OpenResult> {
     if (!studentName) {
       logAnnouncer.announceLogError(this, 'no student name given')
       return { status: RESPONSE_STATUS_NOT_FOUND }
@@ -56,7 +94,7 @@ class StudentSubmissionService extends BaseService {
 
     const { openSubDirectories } = await settingsRepository.getSettings()
     const files = await studentSubmissionRepository.getFiles(studentFolder, openSubDirectories)
-    const openedCount = await this.#openFiles(files)
+    const openedCount = await this.#openFiles(request, files)
     logAnnouncer.announceLog(this, `opened ${openedCount} of ${files.length} file(s)`)
     return { status: openedCount > 0 ? RESPONSE_STATUS_OK : RESPONSE_STATUS_NOTHING_OPENED }
   }
@@ -64,13 +102,28 @@ class StudentSubmissionService extends BaseService {
   async #resetWorkspace(): Promise<void> {
     terminalProvider.closeAll()
     await workspaceProvider.collapseExplorer()
+    await this.#settleModifiedFiles()
     await editorProvider.closeAll()
   }
 
-  async #openFiles(files: SubmissionFile[]): Promise<number> {
+  async #settleModifiedFiles(): Promise<void> {
+    const { saveModifiedFiles } = await settingsRepository.getSettings()
+    for (const document of editorProvider.getModifiedDocuments()) {
+      if (!studentSubmissionRepository.isSubmissionFile(document.uri)) continue
+      try {
+        if (saveModifiedFiles) await editorProvider.save(document)
+        else await editorProvider.discardChanges(document)
+        logAnnouncer.announceLog(this, `${saveModifiedFiles ? 'saved' : 'discarded'} the changes of ${document.uri.fsPath}`)
+      } catch (err) {
+        logAnnouncer.announceLogError(this, `could not ${saveModifiedFiles ? 'save' : 'discard'} the changes of ${document.uri.fsPath}`, err)
+      }
+    }
+  }
+
+  async #openFiles(request: number, files: SubmissionFile[]): Promise<number> {
     let fileCount = 0
     for (const [dirUri, fileName] of files) {
-      if (!canOpenMoreFiles(fileCount)) break
+      if (this.#isReplaced(request) || !canOpenMoreFiles(fileCount)) break
       const opened = await this.#openFile(dirUri, fileName, getEditorColumnOffset(fileCount))
       if (opened) fileCount++
     }

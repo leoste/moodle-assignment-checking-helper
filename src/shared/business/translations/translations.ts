@@ -85,6 +85,7 @@ export const translations = {
     opened: (studentName: string) => `${studentName}: failid avatud`,
     nothingOpened: (studentName: string) => `${studentName}: ühtegi faili ei avatud`,
     notFound: (studentName: string) => `${studentName}: kausta ei leitud`,
+    replaced: (studentName: string) => `${studentName}: failide avamine katkestati, sest avati järgmine õpilane`,
     noWorkspace: "VS Code'is pole kausta avatud",
     error: (studentName: string) => `${studentName}: viga failide avamisel`,
     unhandled: 'VS Code ei tundnud päringut ära (kas äkki laienduste versioonid erinevad?).',
@@ -115,6 +116,7 @@ export const translations = {
     settingsTitle: 'Seaded',
     connectionTitle: 'Ühendus',
     openSubDirectories: 'Ava failid ka alamkaustadest',
+    saveModifiedFiles: 'Salvesta õpilase vahetumisel esitatud failides tehtud muudatused',
   },
 
   pythonRunner: {

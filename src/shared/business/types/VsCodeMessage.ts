@@ -6,6 +6,7 @@ import type {
   RESPONSE_STATUS_NOT_FOUND,
   RESPONSE_STATUS_NOTHING_OPENED,
   RESPONSE_STATUS_OK,
+  RESPONSE_STATUS_REPLACED,
   RESPONSE_STATUS_UNHANDLED,
 } from '../../foundation/constants/vscode-message'
 import type { BasePayload } from './BasePayload'
@@ -27,6 +28,7 @@ export type VsCodeResponseStatus =
   | typeof RESPONSE_STATUS_NOT_FOUND
   | typeof RESPONSE_STATUS_NO_WORKSPACE
   | typeof RESPONSE_STATUS_NOTHING_OPENED
+  | typeof RESPONSE_STATUS_REPLACED
 
 export type VsCodeRequestStatus =
   | VsCodeResponseStatus

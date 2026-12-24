@@ -6,7 +6,10 @@ import { settingsProvider } from '../foundation/infrastructure/SettingsProvider'
 class SettingsRepository extends WritableRepository<Settings> {
   async getSettings(): Promise<Settings> {
     // An unset setting has its default from package.json.
-    return { openSubDirectories: (await this.getValue('openSubDirectories'))! }
+    return {
+      openSubDirectories: (await this.getValue('openSubDirectories'))!,
+      saveModifiedFiles: (await this.getValue('saveModifiedFiles'))!,
+    }
   }
 
   async updateSettings(settings: Partial<Settings>): Promise<void> {

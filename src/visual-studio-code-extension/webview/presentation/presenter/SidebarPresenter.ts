@@ -13,6 +13,7 @@ export default class SidebarPresenter extends BasePresenter {
   async start(): Promise<void> {
     this.#renderer = new SidebarRenderer({
       onOpenSubDirectoriesChanged: this.#onOpenSubDirectoriesChanged,
+      onSaveModifiedFilesChanged: this.#onSaveModifiedFilesChanged,
       onTakeOver: this.#onTakeOver,
     })
     await this.#renderer.render()
@@ -41,6 +42,10 @@ export default class SidebarPresenter extends BasePresenter {
 
   #onOpenSubDirectoriesChanged = (openSubDirectories: boolean): void => {
     void settingsClient.changeSettings({ openSubDirectories })
+  }
+
+  #onSaveModifiedFilesChanged = (saveModifiedFiles: boolean): void => {
+    void settingsClient.changeSettings({ saveModifiedFiles })
   }
 
   #onTakeOver = (): void => {

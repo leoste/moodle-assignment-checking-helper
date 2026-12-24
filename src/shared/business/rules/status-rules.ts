@@ -15,6 +15,7 @@ import {
   RESPONSE_STATUS_NOT_FOUND,
   RESPONSE_STATUS_NOTHING_OPENED,
   RESPONSE_STATUS_OK,
+  RESPONSE_STATUS_REPLACED,
   RESPONSE_STATUS_UNHANDLED,
 } from '../../foundation/constants/vscode-message'
 import { translations } from '../translations/translations'
@@ -60,6 +61,8 @@ export function getStudentSubmissionStatus(studentName: string, requestStatus: V
       return getStudentSubmissionTopicStatus(STATUS_LEVEL_INFO, texts.opened(studentName))
     case RESPONSE_STATUS_NOTHING_OPENED:
       return getStudentSubmissionTopicStatus(STATUS_LEVEL_PROBLEM, texts.nothingOpened(studentName))
+    case RESPONSE_STATUS_REPLACED:
+      return getStudentSubmissionTopicStatus(STATUS_LEVEL_INFO, texts.replaced(studentName))
     case RESPONSE_STATUS_NOT_FOUND:
       return getStudentSubmissionTopicStatus(STATUS_LEVEL_PROBLEM, texts.notFound(studentName))
     case RESPONSE_STATUS_NO_WORKSPACE:

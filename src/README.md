@@ -33,3 +33,4 @@ It's crucial that you follow the architecture precisely when developing.
 # Future concerns
 
 - Take into use student id between chrome and vscode to avoid issues when two students have the exact same name.
+- Make vscode recognise when the open submissions folder belongs to a different assignment than the one being graded in Moodle. Currently files are searched by student name only, so the same student's files from the wrong assignment are opened without a warning.

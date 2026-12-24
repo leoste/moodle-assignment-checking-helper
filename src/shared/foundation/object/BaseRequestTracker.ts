@@ -11,6 +11,11 @@ interface PendingRequest<TAnswer> {
 // The subclasses put the requests on their lane and say what a request gets when no answer comes.
 export default abstract class BaseRequestTracker<TMessage extends object, TAnswer> {
   readonly #requests = new Map<string, PendingRequest<TAnswer>>()
+  readonly #timeoutMs: number
+
+  constructor(timeoutMs = REQUEST_TIMEOUT_MS) {
+    this.#timeoutMs = timeoutMs
+  }
 
   // The connection closed, so no answers will come.
   cancelAll(): void {
@@ -31,7 +36,7 @@ export default abstract class BaseRequestTracker<TMessage extends object, TAnswe
         this.#cleanup(id)
         logAnnouncer.announceLogError(this, `request ${id} (${key}) timed out`)
         resolve(this.getNoAnswer())
-      }, REQUEST_TIMEOUT_MS)
+      }, this.#timeoutMs)
 
       this.#requests.set(id, { resolve, timer })
 

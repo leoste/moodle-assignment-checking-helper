@@ -5,9 +5,11 @@ import type { VsCodeMessage, VsCodeRequestStatus } from '@shared/business/types/
 import { connectionAnnouncer } from '@shared/communication/announcer/ConnectionAnnouncer'
 import { getConnectedStatus, getDisconnectedStatus, getReconnectingStatus, getWaitingStatus } from '@shared/business/rules/status-rules'
 
+const REQUEST_TIMEOUT_MS = 20_000
+
 class VsCodeConnectionProvider extends BaseInfrastructure {
   readonly #connection = new WebSocketConnection()
-  readonly #requests = new VsCodeRequestTracker()
+  readonly #requests = new VsCodeRequestTracker(REQUEST_TIMEOUT_MS)
 
   constructor() {
     super()

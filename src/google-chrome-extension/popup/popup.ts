@@ -5,11 +5,11 @@ import initInfrastructure from './foundation/infrastructure/init-infrastructure'
 import initRepositories from './repository/init-repositories'
 import initServices from './service/init-services'
 import initControllers from './communication/controller/init-controllers'
-import PopupPresenter from './presentation/presenter/PopupPresenter'
+import { popupPageListener } from './presentation/listener/PopupPageListener'
 
 consoleTyper.init()
 initInfrastructure()
 initRepositories()
 initServices()
 initControllers()
-new PopupPresenter().start()
+popupPageListener.init()

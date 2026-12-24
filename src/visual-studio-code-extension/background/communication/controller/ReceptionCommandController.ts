@@ -1,6 +1,6 @@
 import VsCodeCommandController from './VsCodeCommandController'
 import { receptionService } from '../../service/ReceptionService'
-import { TAKE_OVER_COMMAND } from '../../config'
+import { TAKE_OVER_COMMAND } from '../../business/config/config'
 
 // The status bar button.
 class ReceptionCommandController extends VsCodeCommandController {

@@ -7,7 +7,7 @@ import WebviewRequestTracker from '../../../shared/foundation/object/WebviewRequ
 import type { WebviewMessageHandler } from '../../../shared/business/types/WebviewMessageHandler'
 import type { WebviewMessage, WebviewRequest, WebviewResponse } from '../../../shared/business/types/WebviewMessage'
 import isWebviewResponse from '../../../shared/foundation/util/isWebviewResponse'
-import { SIDEBAR_VIEW_ID } from '../../config'
+import { SIDEBAR_VIEW_ID } from '../../business/config/config'
 
 // The extension's bundle lies in dist/, the sidebar page's bundle (webview/sidebar.ts) next to it in dist/webview/.
 const WEBVIEW_ROOT = vscode.Uri.file(path.join(__dirname, 'webview'))

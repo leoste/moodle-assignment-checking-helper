@@ -1,6 +1,6 @@
 import * as vscode from 'vscode'
 import BaseInfrastructure from '@shared/foundation/infrastructure/BaseInfrastructure'
-import { SHOW_LOG_COMMAND } from '../../config'
+import { SHOW_LOG_COMMAND } from '../../business/config/config'
 
 const WARNING_BACKGROUND_COLOR = 'statusBarItem.warningBackground'
 

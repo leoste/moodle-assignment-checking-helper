@@ -1,7 +1,7 @@
 import * as vscode from 'vscode'
 import BaseInfrastructure from '@shared/foundation/infrastructure/BaseInfrastructure'
 import type { Settings } from '../../../shared/business/types/Settings'
-import { SETTINGS_SECTION } from '../../config'
+import { SETTINGS_SECTION } from '../../business/config/config'
 
 // The settings are stored by VS Code as the user's settings, so they can be changed in VS Code's Settings editor as well.
 class SettingsProvider extends BaseInfrastructure {

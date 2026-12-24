@@ -32,17 +32,20 @@ The concepts exist at different levels and interact in different ways, but here 
 - 💝service
 - ❤controller
 - ❤client
-- 💞pagelistener
+- 💞listener
 - 💞presenter
 - 💲rules
-- 💞pagemanager
+- 💞manager
 - 💞renderer
+- 💞typer
 - 🚧object
 - 🚧util
+- 🚧generator
 - 💲types
 - 🚧constants
 - 💲config
 - 💲translations
+- 💲styles
 - ❤announcer
 - ❤reporter
 - ❤watcher
@@ -107,7 +110,7 @@ Parts:
 #### News
 Announcer broadcasts news of something happening, they don't expect a response.
 Reporter picks up news and distributes them.
-Watchers see news from their chosen reporters and shows their selection somewhere.
+Watchers see news from their chosen reporters and inform presenters and typers.
 This structure was inspired by how people watch news in real life.
 Parts:
 - communication/announcer

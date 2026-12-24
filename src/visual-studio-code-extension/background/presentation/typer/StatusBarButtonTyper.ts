@@ -2,7 +2,7 @@ import BaseTyper from '@shared/presentation/typer/BaseTyper'
 import { receptionWatcher } from '@shared/communication/watcher/ReceptionWatcher'
 import { translations } from '@shared/business/translations/translations'
 import { statusBarButtonProvider } from '../../foundation/infrastructure/StatusBarButtonProvider'
-import { TAKE_OVER_COMMAND } from '../../config'
+import { TAKE_OVER_COMMAND } from '../../business/config/config'
 
 // The take-over button next to the status bar item, shown only in a window that doesn't receive the students.
 class StatusBarButtonTyper extends BaseTyper {

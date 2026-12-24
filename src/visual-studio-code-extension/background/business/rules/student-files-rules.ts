@@ -1,5 +1,5 @@
 import * as path from 'path'
-import { SAFE_BINARY_EXTENSIONS, MAX_AUTO_OPENED_FILES, BLACKLISTED_FOLDER_NAMES, EDITOR_COLUMN_COUNT } from '../../config'
+import { SAFE_BINARY_EXTENSIONS, MAX_AUTO_OPENED_FILES, BLACKLISTED_FOLDER_NAMES, EDITOR_COLUMN_COUNT } from '../config/config'
 
 // Letters, digits and the characters inside names like "Mari-Liis" or "O'Brien".
 const NAME_CHARACTER = /[\p{L}\p{N}'-]/u

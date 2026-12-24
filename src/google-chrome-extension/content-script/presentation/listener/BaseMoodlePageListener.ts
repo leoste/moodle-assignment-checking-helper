@@ -1,6 +1,6 @@
 import Initialisable from '@shared/foundation/object/Initialisable'
 import { logAnnouncer } from '@shared/communication/announcer/LogAnnouncer'
-import executeOnPageReady from '../manager/executeOnPageReady'
+import executeOnPageReady from './executeOnPageReady'
 import type MoodlePageManager from '../manager/MoodlePageManager'
 import type BasePresenter from '@shared/presentation/presenter/BasePresenter'
 

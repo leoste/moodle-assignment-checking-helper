@@ -1,9 +1,9 @@
-import type { FeedbackView } from '../../../shared/business/types/FeedbackView';
-import { FeedbackSectionRenderer, type FeedbackSectionCallbacks } from './FeedbackSectionRenderer';
-import { ApplySectionRenderer, type ApplySectionCallbacks } from './ApplySectionRenderer';
-import { createAndAddChildElement, createElementWithClasses } from '@shared/foundation/util/element-creation-helper';
-import BaseRenderer from '@shared/presentation/renderer/BaseRenderer';
-import StatusLineRenderer from '@shared/presentation/renderer/StatusLineRenderer';
+import type { FeedbackView } from '../../../shared/business/types/FeedbackView'
+import FeedbackSectionRenderer, { type FeedbackSectionCallbacks } from './FeedbackSectionRenderer'
+import ApplySectionRenderer, { type ApplySectionCallbacks } from './ApplySectionRenderer'
+import { createAndAddChildElement, createElementWithClasses } from '@shared/foundation/util/element-creation-helper'
+import BaseRenderer from '@shared/presentation/renderer/BaseRenderer'
+import StatusLineRenderer from '@shared/presentation/renderer/StatusLineRenderer'
 
 const RESIZE_EDGE_WIDTH = 10
 const MIN_PANEL_WIDTH = 200

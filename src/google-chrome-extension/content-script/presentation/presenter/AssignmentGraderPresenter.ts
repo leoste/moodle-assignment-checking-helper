@@ -82,8 +82,8 @@ export default class AssignmentGraderPresenter extends BasePresenter {
     await renderer.renderFeedback(getFeedbackView(this.#feedback, this.#selection), this.#commentPrefix)
     this.#feedbackShown = true
 
-    this.#pageManager.expandCommentSection()
     await this.#renderApplySection()
+    this.#pageManager.expandCommentSection()
 
     await studentSubmissionOpened
   }

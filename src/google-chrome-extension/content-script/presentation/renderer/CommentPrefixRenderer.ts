@@ -1,8 +1,8 @@
-import { createAndAddChildElement } from '@shared/foundation/util/element-creation-helper';
-import BaseRenderer from '@shared/presentation/renderer/BaseRenderer';
-import { translations } from '@shared/business/translations/translations';
+import { createAndAddChildElement } from '@shared/foundation/util/element-creation-helper'
+import BaseRenderer from '@shared/presentation/renderer/BaseRenderer'
+import { translations } from '@shared/business/translations/translations'
 
-export class CommentPrefixRenderer extends BaseRenderer {
+export default classCommentPrefixRenderer extends BaseRenderer {
   readonly #parentElement: HTMLElement
   readonly #prefix: string
   readonly #onChange: (prefix: string) => void

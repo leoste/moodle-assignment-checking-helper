@@ -1,10 +1,10 @@
-import type { FeedbackView } from '../../../shared/business/types/FeedbackView';
-import { createAndAddChildElement } from '@shared/foundation/util/element-creation-helper';
-import BaseRenderer from '@shared/presentation/renderer/BaseRenderer';
-import { FeedbackPartRenderer } from './FeedbackPartRenderer';
-import { translations } from '@shared/business/translations/translations';
+import type { FeedbackView } from '../../../shared/business/types/FeedbackView'
+import { createAndAddChildElement } from '@shared/foundation/util/element-creation-helper'
+import BaseRenderer from '@shared/presentation/renderer/BaseRenderer'
+import FeedbackPartRenderer from './FeedbackPartRenderer'
+import { translations } from '@shared/business/translations/translations'
 
-export class FeedbackPartListRenderer extends BaseRenderer {
+export default classFeedbackPartListRenderer extends BaseRenderer {
   readonly #parentElement: HTMLElement
   readonly #feedback: FeedbackView
   readonly #onPartToggled: (partIndex: number, selected: boolean) => void

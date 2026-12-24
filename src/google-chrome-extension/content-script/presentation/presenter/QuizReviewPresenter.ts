@@ -1,7 +1,7 @@
 import BasePresenter from '@shared/presentation/presenter/BasePresenter'
 import type QuizReviewPageManager from '../manager/QuizReviewPageManager'
 import type QuizQuestionBox from '../manager/QuizQuestionBox'
-import { AutoGradeButtonRenderer } from '../renderer/AutoGradeButtonRenderer'
+import AutoGradeButtonRenderer from '../renderer/AutoGradeButtonRenderer'
 import { quizClient } from '../../communication/client/QuizClient'
 import { logAnnouncer } from '@shared/communication/announcer/LogAnnouncer'
 

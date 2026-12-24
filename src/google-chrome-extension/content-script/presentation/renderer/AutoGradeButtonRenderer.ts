@@ -1,8 +1,8 @@
-import { createAndAddChildElement } from '@shared/foundation/util/element-creation-helper';
-import BaseRenderer from '@shared/presentation/renderer/BaseRenderer';
-import { translations } from '@shared/business/translations/translations';
+import { createAndAddChildElement } from '@shared/foundation/util/element-creation-helper'
+import BaseRenderer from '@shared/presentation/renderer/BaseRenderer'
+import { translations } from '@shared/business/translations/translations'
 
-export class AutoGradeButtonRenderer extends BaseRenderer {
+export default classAutoGradeButtonRenderer extends BaseRenderer {
   readonly #parentElement: HTMLElement
   readonly #onClick: () => void
 

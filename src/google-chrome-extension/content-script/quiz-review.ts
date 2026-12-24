@@ -3,7 +3,7 @@ import '@shared/business/styles/theme.css'
 import { consoleTyper } from '@shared/presentation/typer/ConsoleTyper'
 import { consoleProvider } from '@shared/foundation/infrastructure/ConsoleProvider'
 import { chromeMessageProvider } from '../shared/foundation/infrastructure/ChromeMessageProvider'
-import { quizReviewPageListener } from "./presentation/listener/QuizReviewPageListener";
+import { quizReviewPageListener } from './presentation/listener/QuizReviewPageListener'
 
 consoleTyper.init()
 consoleProvider.init()

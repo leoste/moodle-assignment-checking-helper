@@ -1,12 +1,12 @@
-import { createAndAddChildElement } from '@shared/foundation/util/element-creation-helper';
-import BaseRenderer from '@shared/presentation/renderer/BaseRenderer';
-import { translations } from '@shared/business/translations/translations';
+import { createAndAddChildElement } from '@shared/foundation/util/element-creation-helper'
+import BaseRenderer from '@shared/presentation/renderer/BaseRenderer'
+import { translations } from '@shared/business/translations/translations'
 
 export interface ApplySectionCallbacks {
   onApply: () => void
 }
 
-export class ApplySectionRenderer extends BaseRenderer {
+export default classApplySectionRenderer extends BaseRenderer {
   readonly #parentElement: HTMLElement
   readonly #callbacks: ApplySectionCallbacks
 

@@ -10,7 +10,7 @@ import { webLockProvider } from './foundation/infrastructure/WebLockProvider'
 import { assignmentController } from './communication/controller/AssignmentController'
 import { panelController } from './communication/controller/PanelController'
 import { gradingTabController } from './communication/controller/GradingTabController'
-import { assignmentGraderPageListener } from "./presentation/listener/AssignmentGraderPageListener";
+import { assignmentGraderPageListener } from './presentation/listener/AssignmentGraderPageListener'
 
 consoleTyper.init()
 consoleProvider.init()

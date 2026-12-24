@@ -14,6 +14,7 @@ import { statusWatcher } from '@shared/communication/watcher/StatusWatcher'
 import {
   getBrokenDefinitionsStatus,
   getDefinitionsFolderStatus,
+  getDefinitionsLoadingFailedStatus,
   getDefinitionsLoadingStatus,
   getNoFolderPermissionStatus,
   getPanelNotActivatedStatus,
@@ -64,32 +65,46 @@ export default class PopupPresenter extends BasePresenter {
     if (!handle) return
     this.#renderer?.setFolderName(source, handle.name)
 
-    this.#renderer?.setRefreshing(true)
-    definitionsAnnouncer.announceStatus(getDefinitionsLoadingStatus())
-    const refreshed = await folderAccessService.refreshSource(source)
-    logAnnouncer.announceLog(this, `${source.cacheKey} ${refreshed ? 'refreshed' : 'not refreshed (no permission)'} after folder selection`)
-    this.#renderer?.setRefreshing(false)
-    await this.#showCacheState(await fileCacheClient.getFileSources())
-    if (refreshed) await assignmentClient.notifyAssignmentsUpdated()
-    else definitionsAnnouncer.announceStatus(getNoFolderPermissionStatus())
+    try {
+      this.#renderer?.setRefreshing(true)
+      definitionsAnnouncer.announceStatus(getDefinitionsLoadingStatus())
+      const refreshed = await folderAccessService.refreshSource(source)
+      logAnnouncer.announceLog(this, `${source.cacheKey} ${refreshed ? 'refreshed' : 'not refreshed (no permission)'} after folder selection`)
+      this.#renderer?.setRefreshing(false)
+      await this.#showCacheState(await fileCacheClient.getFileSources())
+      if (refreshed) await assignmentClient.notifyAssignmentsUpdated()
+      else definitionsAnnouncer.announceStatus(getNoFolderPermissionStatus())
+    } catch (err) {
+      this.#showLoadingFailed(err)
+    }
   }
 
   #onRefresh = async (): Promise<void> => {
-    const sources = await fileCacheClient.getFileSources()
-    this.#renderer?.setRefreshing(true)
-    definitionsAnnouncer.announceStatus(getDefinitionsLoadingStatus())
-    let anyRefreshed = false
-    let permissionRefused = false
-    for (const source of sources) {
-      const refreshed = await folderAccessService.refreshSource(source)
-      logAnnouncer.announceLog(this, `${source.cacheKey} ${refreshed ? 'refreshed' : 'not refreshed (no folder or no permission)'}`)
-      if (refreshed) anyRefreshed = true
-      else if (await directoryHandleRepository.getDirectoryHandle(source)) permissionRefused = true
+    try {
+      const sources = await fileCacheClient.getFileSources()
+      this.#renderer?.setRefreshing(true)
+      definitionsAnnouncer.announceStatus(getDefinitionsLoadingStatus())
+      let anyRefreshed = false
+      let permissionRefused = false
+      for (const source of sources) {
+        const refreshed = await folderAccessService.refreshSource(source)
+        logAnnouncer.announceLog(this, `${source.cacheKey} ${refreshed ? 'refreshed' : 'not refreshed (no folder or no permission)'}`)
+        if (refreshed) anyRefreshed = true
+        else if (await directoryHandleRepository.getDirectoryHandle(source)) permissionRefused = true
+      }
+      this.#renderer?.setRefreshing(false)
+      await this.#showCacheState(await fileCacheClient.getFileSources())
+      if (anyRefreshed) await assignmentClient.notifyAssignmentsUpdated()
+      if (permissionRefused) definitionsAnnouncer.announceStatus(getNoFolderPermissionStatus())
+    } catch (err) {
+      this.#showLoadingFailed(err)
     }
+  }
+
+  #showLoadingFailed(err: unknown): void {
+    logAnnouncer.announceLogError(this, 'loading the definitions failed', err)
     this.#renderer?.setRefreshing(false)
-    await this.#showCacheState(await fileCacheClient.getFileSources())
-    if (anyRefreshed) await assignmentClient.notifyAssignmentsUpdated()
-    if (permissionRefused) definitionsAnnouncer.announceStatus(getNoFolderPermissionStatus())
+    definitionsAnnouncer.announceStatus(getDefinitionsLoadingFailedStatus())
   }
 
   async #showCacheState(sources: FileSourceStatus[]): Promise<void> {

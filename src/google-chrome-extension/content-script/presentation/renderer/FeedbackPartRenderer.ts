@@ -1,12 +1,12 @@
-import type { FeedbackPartView } from '../../../shared/business/types/FeedbackPartView';
-import { createAndAddChildElement } from '@shared/foundation/util/element-creation-helper';
-import { createAndAddChildImage } from '../../../shared/foundation/util/element-creation-helper';
-import BaseRenderer from '@shared/presentation/renderer/BaseRenderer';
-import { translations } from '@shared/business/translations/translations';
+import type { FeedbackPartView } from '../../../shared/business/types/FeedbackPartView'
+import { createAndAddChildElement } from '@shared/foundation/util/element-creation-helper'
+import { createAndAddChildImage } from '../../../shared/foundation/util/element-creation-helper'
+import BaseRenderer from '@shared/presentation/renderer/BaseRenderer'
+import { translations } from '@shared/business/translations/translations'
 
 const ADD_BUTTON_IMAGE_PATH = 'images/double-thumbs-up-emoji.png'
 
-export class FeedbackPartRenderer extends BaseRenderer {
+export default classFeedbackPartRenderer extends BaseRenderer {
   readonly #list: HTMLElement
   readonly #part: FeedbackPartView
   readonly #onToggled: (selected: boolean) => void

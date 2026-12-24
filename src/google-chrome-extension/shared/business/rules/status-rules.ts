@@ -53,6 +53,10 @@ export function getDefinitionsLoadingStatus(): Status {
   return { topic: STATUS_TOPIC_DEFINITIONS_FOLDER, level: STATUS_LEVEL_PROGRESS, text: translations.fileSource.refreshing }
 }
 
+export function getDefinitionsLoadingFailedStatus(): Status {
+  return { topic: STATUS_TOPIC_DEFINITIONS_FOLDER, level: STATUS_LEVEL_PROBLEM, text: translations.definitions.loadingFailed }
+}
+
 export function getNoFolderPermissionStatus(): Status {
   return { topic: STATUS_TOPIC_DEFINITIONS_FOLDER, level: STATUS_LEVEL_PROBLEM, text: translations.definitions.noPermission }
 }

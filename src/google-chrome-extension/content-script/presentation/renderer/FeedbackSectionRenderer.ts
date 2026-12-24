@@ -1,9 +1,9 @@
-import type { FeedbackView } from '../../../shared/business/types/FeedbackView';
-import { createAndAddChildElement } from '@shared/foundation/util/element-creation-helper';
-import BaseRenderer from '@shared/presentation/renderer/BaseRenderer';
-import { translations } from '@shared/business/translations/translations';
-import { FeedbackPartListRenderer } from './FeedbackPartListRenderer';
-import { CommentPrefixRenderer } from './CommentPrefixRenderer';
+import type { FeedbackView } from '../../../shared/business/types/FeedbackView'
+import { createAndAddChildElement } from '@shared/foundation/util/element-creation-helper'
+import BaseRenderer from '@shared/presentation/renderer/BaseRenderer'
+import { translations } from '@shared/business/translations/translations'
+import FeedbackPartListRenderer from './FeedbackPartListRenderer'
+import CommentPrefixRenderer from './CommentPrefixRenderer'
 
 export interface FeedbackSectionCallbacks {
   onPartToggled: (feedbackIndex: number, partIndex: number, selected: boolean) => void
@@ -11,7 +11,7 @@ export interface FeedbackSectionCallbacks {
   onTakeOver: () => void
 }
 
-export class FeedbackSectionRenderer extends BaseRenderer {
+export default classFeedbackSectionRenderer extends BaseRenderer {
   readonly #parentElement: HTMLElement
   readonly #callbacks: FeedbackSectionCallbacks
 
